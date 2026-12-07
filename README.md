@@ -17,7 +17,9 @@ The product requirements prioritize traceable answers, member privacy and server
 
 ## Development status
 
-MVP under development. Initial database migrations, lint configuration and default-branch CI coverage remain outstanding. Production readiness and security have not been independently certified.
+MVP under development. Database migrations are committed in `prisma/migrations/`, and ESLint is configured in `.eslintrc.json`. Default-branch CI coverage needs correction. Production readiness and security have not been independently certified.
+
+**Authentication decision pending:** `AGENTS.md` requires SMS OTP-only member login. The current default branch implements password-based login, and `feature/authentication` contains additional staff access controls. These implementations do not supersede the OTP requirement. Do not deploy or merge authentication work until the product owner approves a compliant direction.
 
 ## Stack
 
@@ -49,11 +51,11 @@ Fill in `.env.example`'s values in `.env`. Every variable is listed there with a
 Create the database, apply the schema, and start the dev server:
 
 ```bash
-npx prisma migrate dev   # first run: create the initial migration from prisma/schema.prisma
+npx prisma migrate deploy # apply committed migrations to a disposable development database
 npm run dev              # http://localhost:3000
 ```
 
-> No migrations are committed to this repository yet. The first `prisma migrate dev` will generate the initial migration file; commit it alongside any later schema change, never mixed with feature code.
+> Review the committed SQL before applying migrations. Schema changes and new migrations require approval under `AGENTS.md`; never point development commands at a production database.
 
 ## Scripts
 
@@ -69,7 +71,7 @@ npm run dev              # http://localhost:3000
 
 Run `npm run lint` and `npm run test` before every commit. CI is configured to run both, plus `npm run build`, on the branches described below.
 
-> ESLint is not configured in this repository yet, so the first local `npm run lint` stops and asks how you want to configure it. Pick a preset (or add a config file) once; until then CI will not get past the lint step either.
+ESLint uses the committed `next/core-web-vitals` preset. Unit tests use mocks; passing them does not establish database, SMS-provider, or production readiness.
 
 ## Project layout
 
