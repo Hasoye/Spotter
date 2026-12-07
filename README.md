@@ -1,8 +1,23 @@
 # Spotter
 
-A member-facing app for a gym with 400 members. Members ask questions in plain language and get answers from the gym's own records only — shared records (timetable, prices, rules, guest policy, training plans) and private records (attendance, tier, expiry, balance). Members also check in by QR code and pay or renew inside the app.
+A record-grounded gym membership assistant, designed for a 400-member gym.
 
-The app never states a private or financial fact it cannot back with a record and a confirmation date. When a match is uncertain, or the question falls in a staff-routed category, it refuses and names the staff member on duty instead of guessing.
+## Product overview
+
+Spotter explores how members can access gym information, manage membership and check in without relying on unsupported AI-generated answers.
+
+- Shared information: semantic retrieval over approved gym records, filtered by membership tier.
+- Private information: exact lookup scoped to the authenticated member.
+- Membership: QR check-in and payment or renewal workflows.
+- Uncertain answers: staff handoff rather than speculation.
+
+## Design and engineering principles
+
+The product requirements prioritize traceable answers, member privacy and server-confirmed payments. Private or financial answers require supporting records and confirmation dates. These are design requirements, not independently verified production guarantees.
+
+## Development status
+
+MVP under development. Initial database migrations, lint configuration and default-branch CI coverage remain outstanding. Production readiness and security have not been independently certified.
 
 ## Stack
 
@@ -23,8 +38,8 @@ The app never states a private or financial fact it cannot back with a record an
 ## Setup
 
 ```bash
-git clone <repo-url>
-cd SPOTTER
+git clone https://github.com/Hasoye/Spotter.git
+cd Spotter
 npm install            # also runs `prisma generate` via postinstall
 cp .env.example .env   # use `copy .env.example .env` on Windows
 ```
@@ -52,7 +67,7 @@ npm run dev              # http://localhost:3000
 | `npx prisma generate` | Regenerate the Prisma client (runs automatically on `npm install`) |
 | `npx prisma studio` | Browse the database locally |
 
-Run `npm run lint` and `npm run test` before every commit. CI runs both, plus `npm run build`, on every push and pull request.
+Run `npm run lint` and `npm run test` before every commit. CI is configured to run both, plus `npm run build`, on the branches described below.
 
 > ESLint is not configured in this repository yet, so the first local `npm run lint` stops and asks how you want to configure it. Pick a preset (or add a config file) once; until then CI will not get past the lint step either.
 
