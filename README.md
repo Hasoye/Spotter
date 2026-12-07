@@ -1,10 +1,10 @@
 # Spotter
 
-A record-grounded gym membership assistant, designed for a 400-member gym.
+An AI-assisted product exploration for a gym-member portal, designed around a 400-member gym and answers grounded in the gym's own records.
 
 ## Product overview
 
-Spotter explores how members can access gym information, manage membership and check in without relying on unsupported AI-generated answers.
+Spotter explores how members could access gym information, manage membership and check in without relying on unsupported AI-generated answers. The following are product goals, not a list of completed integrations:
 
 - Shared information: semantic retrieval over approved gym records, filtered by membership tier.
 - Private information: exact lookup scoped to the authenticated member.
@@ -27,26 +27,26 @@ MVP under development. Database migrations are committed in `prisma/migrations/`
 | --- | --- |
 | Framework | Next.js 14 (App Router), TypeScript |
 | Database | PostgreSQL with pgvector, via Prisma |
-| Payments | Flutterwave |
-| Embeddings | Gemini free tier |
+| Planned payments integration | Flutterwave |
+| Planned embeddings integration | Gemini |
 | Tests | Vitest |
 
 ## Prerequisites
 
-- Node.js 18.17 or newer
+- Node.js 22 (used for the local verification described below)
 - PostgreSQL with the [pgvector](https://github.com/pgvector/pgvector) extension installed and creatable in your database
-- A Flutterwave account, a Gemini API key, and an SMS OTP provider account (any of these can be left blank while the matching feature is still being built)
+- Provider credentials are only needed when implementing the corresponding integration. Do not add real credentials to tracked files.
 
 ## Setup
 
 ```bash
 git clone https://github.com/Hasoye/Spotter.git
 cd Spotter
-npm install            # also runs `prisma generate` via postinstall
-cp .env.example .env   # use `copy .env.example .env` on Windows
+npm ci                 # installs locked dependencies and generates Prisma Client
+cp .env.example .env   # PowerShell: Copy-Item .env.example .env
 ```
 
-Fill in `.env.example`'s values in `.env`. Every variable is listed there with a pointer to the rule file that explains it. `DATABASE_URL` is required for anything that touches the database; the rest are required only by the feature that uses them.
+Fill in the placeholders in your local `.env`. `DATABASE_URL` is required for database-backed routes. Keep this file untracked and use a disposable development database.
 
 Create the database, apply the schema, and start the dev server:
 
@@ -86,7 +86,7 @@ Docs/               Product requirements document
 .github/workflows/  CI
 ```
 
-`lib/` holds server code only. `components/` calls into `lib/`, never into the database. A new top-level folder is never added without updating `.agent/rules/structure.md` in the same change.
+The intended architecture separates server-side data access from UI components. Read the repository rules before extending these boundaries.
 
 ## Where the rules live
 
@@ -107,6 +107,18 @@ npm ci → npm run lint → npm run test → npm run build
 ```
 
 This repository's default branch is `master`, which the workflow does not list. Pushes to `master` do not trigger CI today.
+
+A correction is proposed in [PR #4](https://github.com/Hasoye/Spotter/pull/4); it remains separate from this documentation update.
+
+## Verification and limitations
+
+On 7 December 2026, the application at `f3eb5d8` passed 99 existing tests and a production build. Lint passed with six existing image/font warnings. Tests use mocks; no live SMS, payment or production-database flow was verified. The dependency review found outstanding advisories, and authentication does not yet meet the OTP-only requirement. Passing checks do not imply production readiness.
+
+## Design and development
+
+Created by [Hassanat Oyediran](https://github.com/Hasoye), Product Designer and AI Product Builder. AI tools support implementation and iteration; this repository documents a product in development rather than a production engineering credential.
+
+[View design portfolio](https://www.behance.net/hassanatoyediran)
 
 ## Contributing
 
